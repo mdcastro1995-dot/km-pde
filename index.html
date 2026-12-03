@@ -57,7 +57,7 @@ function showForm(msg){
   document.getElementById("err").textContent=msg||"";
   document.getElementById("pw").focus();
 }
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(function(){});}
 var dataP=getData();
 var saved=load(KEY);
 dataP.then(function(data){
